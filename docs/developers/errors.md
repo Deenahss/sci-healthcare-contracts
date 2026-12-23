@@ -47,6 +47,8 @@ Source: `RegistryError` in `contracts/registry/src/types.rs`.
 | 18 | `TokenTransferFailed` | The token refused the registration deposit transfer, typically a frozen account. | Nothing moved; retry once the freeze is lifted. |
 | 19 | `TokenAmountMismatch` | The token moved a different amount than the deposit requested (fees or hooks). | Use a standard token such as USDC; the whole call reverted. |
 | 20 | `ValueTooLong` | A string value exceeded the maximum allowed length (`MAX_NAME_LEN` or `MAX_LABEL_LEN`). | Shorten the provider name or service label. |
+| 21 | `InvalidNewOwner` | `propose_owner` named the current owner as the new owner. | Nominate a different address. |
+| 22 | `NoPendingOwner` | `accept_owner` was called with no ownership nomination waiting. | Have the current owner call `propose_owner` first. |
 | 90 | `UnknownCategory` | The provider category key has not been registered. | Add the category with `add_category`, or use a known key. |
 | 91 | `CategoryDeprecated` | The category has been deprecated and cannot take new providers. | Choose an active category. |
 | 92 | `CategoryExists` | `add_category` was called with a key that already exists. | Update the existing category instead. |
@@ -106,6 +108,9 @@ Source: `VoucherError` in `contracts/voucher/src/types.rs`.
 | 49 | `CoFunderAlreadySet` | `add_co_funder` was called on a voucher that already has one. | Only one co-funder is supported per voucher. |
 | 50 | `InvalidCoFunderAmount` | A co-funder contribution was zero or negative. | Pass a positive contribution. |
 | 51 | `InvalidCoFunder` | The co-funder is the same address as the funder or the provider. | Co-fund from a different account. |
+| 52 | `NoPendingConfig` | `apply_config` was called with no fee or dispute-window proposal waiting. | Have the admin call `propose_config` first. |
+| 53 | `ConfigChangeNotReady` | A configuration proposal has not reached its effective time. | Wait `CONFIG_CHANGE_DELAY_SECS` (72 hours) from the proposal. |
+| 54 | `BatchTooLarge` | `settle_batch` was given more ids than `MAX_SETTLE_BATCH`. | Split the voucher ids into batches of at most ten. |
 
 ## receipt
 
