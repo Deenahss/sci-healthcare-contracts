@@ -20,6 +20,8 @@ pub trait RegistryInterface {
     /// ownership aliases. Vouchers funded before a clinic changed owner store
     /// the old address and resolve it through this call before paying it.
     fn resolve_provider(env: Env, addr: Address) -> Address;
+    fn record_attestation(env: Env, voucher: Address, attester: Address, voucher_id: u64);
+    fn record_dispute_upheld(env: Env, voucher: Address, attester: Address, voucher_id: u64);
 }
 
 /// The slice of `sci-receipt` this contract depends on.
